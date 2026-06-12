@@ -63,6 +63,8 @@ const showWinner = (winner) => {
 }
 
 const checkWinner = () => {
+    let isWinner = false;
+
     for(let winner of winPattern) {
         let val1 = boxes[winner[0]].innerText;
         let val2 = boxes[winner[1]].innerText;
@@ -70,9 +72,24 @@ const checkWinner = () => {
 
         if(val1 != "" && val2 != "" && val3 != "") {
             if(val1 === val2 && val1 === val3) {
+                isWinner = true;
                 showWinner(val1);
+                return;
             }
         }
+    }
+
+    // Draw check
+    let filledBoxes = 0;
+    for(let box of boxes) {
+        if(box.innerText !== "") {
+            filledBoxes++;
+        }
+    }
+
+    if(filledBoxes === 9 && !isWinner) {
+        alert("Match Draw!");
+        resetGame();
     }
 };
 
